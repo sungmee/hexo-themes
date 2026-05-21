@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- Head tag -->
+    <%- partial('_partial/head') %>
+
+    <body>
+        <div class="container my-4">
+            <%- partial('_partial/header') %>
+        </div>
+
+        <div class="container">
+            <%- body %>
+
+            <% if (page.total > 1) { %>
+              <nav class="page-nav">
+                  <%- paginator({prev_text: '<', next_text: '>'}) %>
+              </nav>
+            <% } %>
+
+            <%- partial('_partial/footer') %>
+        </div>
+        <%- partial('_partial/script') %>
+    </body>
+</html>

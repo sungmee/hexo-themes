@@ -1,0 +1,16 @@
+<% if (item.cover_image){ %>
+<div class="row">
+  <div class="col-12">
+      <img class="img-fluid cover-image" src="<%- item.cover_image %>!cover" alt="<%- item.title || theme.default_post_title || "Untitled" %>">
+  </div>
+</div>
+<% } %>
+<div class="row">
+    <div class="single col-12 col-lg-8 offset-lg-2 mt-4">
+        <div class="post-page text-center my-4">
+          <h1><%- item.title %></h1>
+        </div>
+
+        <%- item.content %>
+    </div>
+</div>

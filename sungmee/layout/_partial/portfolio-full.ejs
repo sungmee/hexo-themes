@@ -1,0 +1,26 @@
+<div class="row">
+    <div class="col-12">
+        <img class="img-fluid cover-image" src="<%- item.cover_image || theme.default_cover_image %>!cover" alt="<%- item.title || theme.default_post_title || "Untitled" %>">
+    </div>
+</div>
+<div class="row">
+    <div class="single col-12 col-lg-8 offset-lg-2 mt-4">
+        <div class="post-page text-center my-4">
+            <h1><%- item.title || theme.default_post_title || "Untitled" %></h1>
+            <% if (item.tags && item.tags.length){ %>
+                <div class="post-tags">
+                    <% item.tags.forEach(function(tag){ %>
+                        <div class="post-tags-item mr-3">
+                            <i class="fa fa-tag"></i>
+                            <a href="<%- config.root %><%- tag.path %>"><%- tag.name %></a>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+            <hr>
+            <span class="date"><%- date(item.date, 'MMM DD YYYY') %></span>
+        </div>
+
+        <%- item.content %>
+    </div>
+</div>

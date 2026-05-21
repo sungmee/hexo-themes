@@ -1,0 +1,20 @@
+{
+  "name": "hexo-theme-sungmee",
+  "version": "1.0.0",
+  "description": "Sungmee - 简洁美观的 Hexo 个人作品集主题",
+  "main": "layout/layout.ejs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharvaridesai/hexo-theme-edinburgh.git"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "portfolio",
+    "sungmee"
+  ],
+  "license": "MIT"
+}

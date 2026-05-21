@@ -1,0 +1,5 @@
+<footer class="text-center mt-5 py-5">
+    <% for (var i in config.socials){ %>
+        <a href="<%- url_for(config.socials[i]) %>" target="_blank"><i class="fa fa-<%= i %> mr-4"></i></a>
+    <% } %>
+</footer>

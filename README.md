@@ -9,6 +9,7 @@
 | [lxooo](lxooo) | 旅行博客主题 | 导航菜单、Google Maps、音乐编码、友情链接、随机文章 |
 | [moka](moka) | 简洁清新主题 | 多语言、Flickr/Instagram 小工具、Disqus、Fancybox |
 | [p2](p2) | 轻量简洁主题 | 分类映射导航、彩色标签云、可配置侧栏 |
+| [sungmee](sungmee) | 个人作品集主题 | 作品展示、Google Analytics、响应式设计 |
 
 ## 使用方式
 
