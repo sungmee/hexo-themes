@@ -1,0 +1,67 @@
+<aside id="subcontent" class="widget-area ovh" role="complementary">
+  <ul class="xoxo">
+    <% if (is_post() && page.music) { %>
+    <li id="player" class="widget-container widget_player">
+      <div id="audio-block">
+        <audio controls="controls" loop="loop" class="audio" id="audio">
+          <% if (page.ogg) { %><source src="<%= page.ogg %>" type="audio/ogg"><% } %>
+          <source src="<%= page.music %>" type="audio/mpeg">
+          <embed type="application/x-shockwave-flash" flashvars="audioUrl=<%= page.music %>" src="https://lxooo.b0.upaiyun.com/js/3523697345-audio-player.swf" width="242" height="27" quality="best"></embed>
+        </audio>
+        <script>
+          (function(){
+            var agent = navigator.userAgent.toLowerCase();
+            if (agent.indexOf('firefox') > -1 || agent.indexOf('opera') > -1) {
+              var audio = document.getElementById('audio');
+              audio.style.display = 'none';
+              var embed = document.createElement('embed');
+              embed.setAttribute('type', 'application/x-shockwave-flash');
+              embed.setAttribute('flashvars', 'audioUrl=<%= page.music %>');
+              embed.setAttribute('src', 'https://lxooo.b0.upaiyun.com/js/3523697345-audio-player.swf');
+              embed.setAttribute('width', '242');
+              embed.setAttribute('height', '27');
+              embed.setAttribute('quality', 'best');
+              audio.parentNode.insertBefore(embed, audio.nextSibling);
+            }
+          })();
+        </script>
+        <% if (page['music-info']) { %>
+          <p class="widget-p tj p10"><%= page['music-info'] %></p>
+        <% } %>
+      </div>
+    </li>
+    <% } %>
+
+    <li id="ad-aside" class="widget-container widget_text">
+      <div class="textwidget">
+        <a href="//www.lxooo.com" title="专业游记博客"><img src="//www.lxooo.com/wp-content/themes/lxooo/i/s.png" alt="起风溏·家里有糖" /></a>
+      </div>
+    </li>
+
+    <% if (is_post() && page.series) { %>
+    <li id="related_posts" class="widget-container">
+      <h3 class="widget-title"><%= page.series %> 系列</h3>
+      <ul>
+        <% site.posts.sort('date', -1).filter(function(p){ return p.series === page.series }).each(function(p){ %>
+          <li class="widget-li ell">
+            <% if (p._id !== page._id) { %><a href="<%= url_for(p.path) %>" title="<%= page.series %>：<%= p.title %>" class="widget-a" rel="bookmark"><% } %>
+              <%= p.title %>
+            <% if (p._id !== page._id) { %></a><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </li>
+    <% } %>
+
+    <li id="linkcat" class="widget-container widget_links">
+      <h3 class="widget-title">友情链接</h3>
+      <ul class="blogroll">
+        <% theme.blogroll.forEach(function(link){ %>
+          <li class="widget-li ell">
+            <a href="<%= link.url %>" title="<%= link.description || link.name %>" class="widget-a" rel="nofollow"><%= link.name %></a>
+          </li>
+        <% }) %>
+      </ul>
+    </li>
+  </ul>
+</aside>

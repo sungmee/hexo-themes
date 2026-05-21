@@ -1,0 +1,59 @@
+<script src="/js/jquery-3.3.1.min.js"></script>
+<script src="/js/masonry.pkgd.min.js"></script>
+<script src="/js/imagesloaded.pkgd.min.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/theme.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/Han/3.2.7/han.min.js"></script>
+
+<% if (theme.disqus_shortname){ %>
+    <script>
+        var disqus_shortname = '<%= theme.disqus_shortname %>';
+        <% if (page.permalink){ %>
+            var disqus_url = '<%= page.permalink %>';
+        <% } %>
+        (function(){
+            var dsq = document.createElement('script');
+            dsq.type = 'text/javascript';
+            dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/<% if (page.comments) { %>embed.js<% } else { %>count.js<% } %>';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script>
+<% } %>
+
+<% if (config.search) { %>
+    <script>
+        var search_path = "<%= config.search.path %>";
+        if (search_path.length == 0) {
+            search_path = "search.xml";
+        }
+        var path = "<%= config.root %>" + search_path;
+        searchFunc(path, 'search-input', 'search-results');
+    </script>
+<% } %>
+
+<% if (theme.widgets.indexOf('flickr') >= 0) { %>
+    <script src="/js/jflickrfeed.js"></script>
+    <script>
+        $('#flickr_wrap').jflickrfeed({
+            limit: <%= theme.flickr.limit %>,
+            qstrings: {
+                id: '<%= theme.flickr.id %>'
+            },
+            itemTemplate: '<a class="flickr_badge_image" href="{{link}}" target="_blank"><img src="{{image_s}}" alt="{{title}}" /></a>'
+        });
+    </script>
+<% } %>
+
+<% if (theme.widgets.indexOf('instagram') >= 0) { %>
+    <script src="/js/instafeed.min.js"></script>
+    <script>
+        var instafeed = new Instafeed({
+            get:      '<%= theme.instagram.get %>',
+            limit:    '<%= theme.instagram.limit %>',
+            tagName:  '<%= theme.instagram.tagName %>',
+            clientId: '<%= theme.instagram.clientId %>'
+        });
+        instafeed.run();
+    </script>
+<% } %>

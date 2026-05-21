@@ -1,0 +1,27 @@
+categories: Categories
+search: Search
+tags: Tags
+tagcloud: Tag Cloud
+tweets: Tweets
+paginator: Paginator
+prev: Prev
+next: Next
+comment: Comments
+archive_a: Archives
+archive_b: "Archives: %s"
+archive_c: "Archives: Total %s Posts"
+page: Page %d
+recent_posts: Recent Posts
+article_navigation: Article Navigation
+newer: Newer
+older: Older
+share: Share
+share_post: Recommend a good article
+powered_by: Powered by
+rss_feed: RSS Feed
+category: Category
+tag: Tag
+menu: Menu
+close: Close
+posted_at: Posted at
+related_posts: Related Posts

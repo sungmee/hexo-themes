@@ -1,0 +1,67 @@
+# lxooo 主题配置
+# 起风溏·家里有糖
+
+# 站点标题
+site_title: 起风溏·家里有糖
+site_subtitle: 跟随我们的脚步去旅行，我们怀旧并创新着生活…
+site_description: 这是一个专注旅行的原创博客
+
+# 导航菜单
+menu:
+  首页: /
+  足迹: /footprint
+  游记: /categories/travel
+  摄影: /categories/photography
+  活动: /categories/outdoor
+  美食: /categories/cate
+  风情: /categories/customs
+  经验: /categories/abstract
+  其他: /categories/other
+  手气不错: /rand
+
+# 底部导航
+footer_menu:
+  足迹: /footprint
+  相簿: /album
+  归档: /archives
+  关于: /about
+  微博: https://t.lxooo.com
+
+# Google Maps API 密钥
+google_maps_api_key: 你的 Google Maps API 密钥
+
+# 社交链接
+social:
+  email: mo@lxooo.com
+
+# 友情链接
+blogroll:
+  - name: GanGeGe's Blog
+    url: http://gangege.com/
+    description: 收集着各种网络、电脑等与IT相关的信息
+  - name: 书香文第
+    url: http://www.sxwd11.com/
+  - name: 数码生存
+    url: http://www.inkcn.com/
+    description: 小林的摄影、设计、手绘、文字…
+  - name: 林博客
+    url: http://blog.jialin.org/
+    description: 个人博客，有一些关于汉服的文章比较不错。
+  - name: 进步志
+    url: http://www.trai25.com/
+    description: 我们那些健康向上的小理想，看起来是非常可笑的吗..？
+  - name: 道天如是觀◎西岸
+    url: http://farbank.net/
+    description: 回首向来萧瑟处 / 也无风雨也无晴
+  - name: 驴行路上乐悠悠™
+    url: http://ilou.org/
+    description: 开始这场美好的奇幻旅行^^…
+  - name: 黄果的博客
+    url: http://huangguo.blogbus.com/
+    description: 黄果的博客
+
+# 背景音乐编码密钥（用于加密音乐链接）
+music_encoder_key: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-
+
+# 随机页面
+rand_posts: /rand

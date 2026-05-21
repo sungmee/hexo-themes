@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title><%= page.title ? page.title + ' | ' : '' %><%= config.title %></title>
+  <% if (page.description) { %>
+    <meta name="description" content="<%= page.description %>" />
+  <% } %>
+  <link rel="stylesheet" type="text/css" href="<%- url_for('/css/style.css') %>" />
+  <link rel="shortcut icon" href="//www.lxooo.com/favicon.ico">
+</head>
+<body>
+  <div id="header">
+    <div class="sleeve">
+      <h1><a href="<%- url_for('/') %>"><%= config.title %></a></h1>
+      <small><%= config.subtitle %></small>
+    </div>
+    <nav class="menu">
+        <%
+          // 1. 计算“類型”父菜单是否激活
+          // 条件：当前是分类页面 (layout === 'category') 且 当前分类名在 category_map 配置中存在
+          var isCategoryParentActive = false;
+          if (page.layout === 'category' && page.category && config.category_map) {
+            if (config.category_map.hasOwnProperty(page.category)) {
+              isCategoryParentActive = true;
+            }
+          }
+        %>
+      <a href="/" class="<%= is_home() ? 'current_page_item' : '' %>">首頁</a>
+
+      <div class="menu-item-has-children">
+        <a href="javascript:void(0);" class="menu-trigger <%= isCategoryParentActive ? 'current_page_item' : '' %>">類型</a>
+        <ul class="sub-menu">
+          <%
+            // 2. 循环生成子菜单
+            // 获取当前页面的分类名称（用于高亮判断）
+            var currentCategoryName = page.category ? page.category : '';
+
+            // 遍历 Hexo 根目录 _config.yml 中的 category_map
+            // key: 原始分类名 (显示用), value: 自定义 slug (URL用)
+            if (config.category_map) {
+              for (var catName in config.category_map) {
+                if (config.category_map.hasOwnProperty(catName)) {
+                  var catSlug = config.category_map[catName];
+                  var catLink = url_for('/categories/' + catSlug);
+
+                  // 判断当前子菜单项是否激活
+                  var isSubItemActive = (page.layout === 'category' && currentCategoryName === catName);
+          %>
+            <li class="sub-menu-item">
+              <a href="<%= catLink %>" class="<%= isSubItemActive ? 'current_page_item' : '' %>">
+                <%= catName %>
+              </a>
+            </li>
+          <%
+                }
+              }
+            }
+          %>
+        </ul>
+      </div>
+
+      <% for (var name in config.menu) { %>
+        <%
+          // 3. 处理其他普通菜单项 (話頭, 歸檔, 關於等)
+          var menuPath = url_for(config.menu[name]);
+          var currentPath = url_for(page.path);
+
+          var isActive = false;
+          if (name === '首頁') {
+            isActive = is_home();
+          } else {
+            // 完全匹配 或 路径前缀匹配 (排除根路径干扰)
+            if (currentPath === menuPath || (menuPath !== '/' && currentPath.indexOf(menuPath) === 0)) {
+              isActive = true;
+            }
+          }
+        %>
+        <a href="<%= config.menu[name] %>" class="<%= isActive ? 'current_page_item' : '' %>"><%= name %></a>
+      <% } %>
+
+      <a href="//www.lxooo.com" target="_blank">旅行</a>
+    </nav>
+  </div>
+
+  <div id="wrapper">
+    <div class="sleeve_main">
+      <div id="main">
+        <%- body %>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <p>&copy; 2008-2026 <a href="//t.lxooo.com">霞光下的思念</a> | <a href="//www.lxooo.com" target="_blank">起风溏·家里有糖</a></p>
+  </div>
+</body>
+</html>

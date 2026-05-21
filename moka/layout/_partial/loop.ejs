@@ -1,0 +1,51 @@
+<div class="main-wrapper" id="homepage" role="main">
+
+    <%- partial('_partial/search', null, {cache: !config.relative_link}) %>
+
+    <section class="blog-post clearfix">
+        <% page.posts.each(function (post) { %>
+            <div class="post-outer">
+                <article class="post hentry" role="article" itemscope itemtype="http://schema.org/Article">
+                    <a href="<%- url_for(post.path) %>" rel="bookmark">
+                        <%- featured(post, '305x190') %>
+                    </a>
+
+                    <ul class='post-footer'>
+                        <%- partial('_partial/post/date', {post}) %>
+
+                        <li>
+                            <h2 class='post-title' itemprop="headline">
+                                <a href="<%- url_for(post.path) %>" rel="bookmark">
+                                    <%- titlecase(post.title) %>
+                                </a>
+                            </h2>
+                        </li>
+
+                        <li class="post-tags">
+                            <% if (post.categories && post.categories.length){ %>
+                                <%- list_categories(post.categories, {
+                                    show_count: false,
+                                    class: '',
+                                    style: 'none',
+                                    separator: ', '
+                                }) %>
+                            <% } %>
+                            <% if (post.tags && post.tags.length){ %>
+                                |
+                                <%- list_tags(post.tags, {
+                                    show_count: false,
+                                    class: '',
+                                    style: 'none',
+                                    separator: '、'
+                                }) %>
+                            <% } %>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        <% }) %>
+    </section>
+
+    <%- partial('_partial/paginator') %>
+
+</div>

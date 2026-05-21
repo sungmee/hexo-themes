@@ -1,0 +1,25 @@
+<aside class="entry-meta">
+  <div class="utility-date">
+    <time datetime="<%= date(page.date, 'Y-n-d') %>"><%= date(page.date, 'YYYY年M月D日') %></time>
+    <% if (page.author) { %>
+      <%= page.author %>@
+      <% if (page.permalink) { %><a href="<%= page.permalink %>" rel="nofollow" target="_blank"><% } %>
+        <%= page.blog || page.permalink || '起风溏' %>
+      <% if (page.permalink) { %></a><% } %>
+    <% } else { %>
+      <%= config.author || 'M.Chan' %>@起风溏
+    <% } %>
+  </div>
+  <div class="utility-tag">
+    分类：
+    <% page.categories.each(function(cat){ %>
+      <a href="<%= url_for(cat.path) %>" title="浏览 <%= cat.name %>" rel="category tag"><%= cat.name %></a>
+    <% }) %>
+    <% if (page.tags && page.tags.length) { %>
+      | 标签：
+      <% page.tags.each(function(tag){ %>
+        <a href="<%= url_for(tag.path) %>" title="标签：<%= tag.name %>"><%= tag.name %></a>
+      <% }) %>
+    <% } %>
+  </div>
+</aside>

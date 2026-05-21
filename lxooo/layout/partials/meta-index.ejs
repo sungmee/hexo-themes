@@ -1,0 +1,18 @@
+<aside class="entry-meta">
+  <div class="utility-date">
+    <time datetime="<%= date(page.date, 'Y-n-d') %>"><%= date(page.date, 'YYYY年M月D日') %></time>
+    | <%= page.author || config.author %>@起风溏
+  </div>
+  <div class="utility-tag">
+    分类：
+    <% page.categories.each(function(cat){ %>
+      <a href="<%= url_for(cat.path) %>" title="浏览 <%= cat.name %>"><%= cat.name %></a>
+    <% }) %>
+    <% if (page.tags && page.tags.length) { %>
+      | 标签：
+      <% page.tags.each(function(tag){ %>
+        <a href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+      <% }) %>
+    <% } %>
+  </div>
+</aside>

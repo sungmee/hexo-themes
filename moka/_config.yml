@@ -1,0 +1,23 @@
+menu:
+  Home: /
+  Archives: /archives
+  About: /about
+
+widgets:
+# - flickr
+- instagram
+
+# get your ID on idgettr.com
+flickr:
+  limit: 4
+  id: 27590357@N03
+
+instagram:
+  limit: 4
+  get: 'tagged'
+  tagName: 'permaculture'
+  clientId: '1c3d5f968ac6489d859feba1fd1467c2'
+
+
+
+disqus_shortname: mchan

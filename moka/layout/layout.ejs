@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+
+    <%- partial('_partial/head', null, {cache: !config.relative_link}) %>
+
+    <body>
+        <div class="outer-wrapper">
+            <div class="content-wrapper clearfix">
+
+                <%- partial('_partial/header', null, {cache: !config.relative_link}) %>
+
+                <div class="content">
+                    <%- body %>
+                </div>
+
+                <%- partial('_partial/footer', null, {cache: !config.relative_link}) %>
+            </div><!-- .content-wrapper -->
+        </div><!-- .outer-wrapper -->
+
+        <div class='body-extender'>&nbsp;</div>
+
+        <%- partial('_partial/script', null, {cache: !config.relative_link}) %>
+
+    </body>
+</html>

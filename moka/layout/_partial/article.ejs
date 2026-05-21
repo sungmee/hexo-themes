@@ -1,0 +1,34 @@
+<div class="blog-post clearfix">
+    <div class="post-outer">
+        <%- partial('post/author') %>
+
+        <article class="post hentry" role="article" itemscope itemtype="http://schema.org/Article">
+            <header class="post-header">
+                <h2 class="post-title" itemprop="headline"><%- titlecase(post.title) %></h2>
+                <ul class="post-metas">
+                    <%- partial('post/taxonomy') %>
+                    <li class="post-comment"></li>
+                    <li class="post-timestamp" datetime="<%- date_xml(post.date) %>" itemprop="datePublished">
+                        <%= __('posted_at') %> <%- moment(post.date).fromNow() %>
+                    </li>
+                </ul>
+            </header>
+
+            <section class="post-body">
+                <% if (is_post()){ %>
+                    <%- featured(post) %>
+                <% } %>
+                <%- post.content %>
+            </section>
+
+            <div class="post-footer">
+                <% var url = encodeURIComponent(post.permalink); %>
+                <% var title = encodeURIComponent(__('share_post')+'《'+post.title+'》 from #'+config.title+'#'); %>
+                <%- partial('post/shareto', {url, title}) %>
+                <%- partial('post/nav') %>
+                <!-- related -->
+            </div>
+            <%- partial('post/comments') %>
+        </article>
+    </div><!-- .post-outer -->
+</div><!-- .blog-post -->

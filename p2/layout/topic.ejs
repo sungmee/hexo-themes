@@ -1,0 +1,73 @@
+<div id="postpage">
+  <ul id="postlist">
+    <li>
+      <h2 class="title"><%= page.title %></h2>
+      <div class="postcontent">
+        <%
+          // 1. 安全获取标签数组
+          var allTags = site.tags ? site.tags.toArray() : [];
+        %>
+
+        <% if (allTags.length > 0) { %>
+          <div class="custom-tag-cloud">
+            <%
+              // 2. 按标签名称字符排序 (支持中文拼音和英文字母)
+              allTags.sort(function(a, b) {
+                return a.name.localeCompare(b.name, 'zh-CN');
+              });
+
+              // 3. 定义字号范围 (保持之前的逻辑，或者你可以固定字号)
+              // 如果希望所有标签字号一样，可以将 minFont 和 maxFont 设为相同值
+              var minFont = 14;
+              var maxFont = 42;
+
+              // 计算最大最小权重用于字号缩放 (如果希望字号也随机或固定，可忽略此部分)
+              var lengths = allTags.map(function(t){ return t.length; });
+              var maxCount = Math.max.apply(null, lengths);
+              var minCount = Math.min.apply(null, lengths);
+
+              if (maxCount === minCount) {
+                maxCount = minCount + 1;
+              }
+
+              // 4. 定义丰富的颜色池 (越多颜色重复率越低)
+              var colors = [
+                '#e74c3c', // 红
+                '#3498db', // 蓝
+                '#2ecc71', // 绿
+                '#f1c40f', // 黄
+                '#9b59b6', // 紫
+                '#e67e22', // 橙
+                '#1abc9c', // 青
+                '#34495e', // 深蓝灰
+                '#d35400', // 深橙
+                '#c0392b', // 深红
+                '#2980b9', // 深蓝
+                '#27ae60'  // 深绿
+              ];
+            %>
+
+            <% allTags.forEach(function(tag, index) { %>
+              <%
+                // 5. 计算字号 (保留权重影响，如果想完全统一字号，直接设 fontSize = 16)
+                var fontSize = minFont + (tag.length - minCount) * (maxFont - minFont) / (maxCount - minCount);
+
+                // 6. 分配颜色：根据索引循环取色，确保不同标签颜色不同
+                var color = colors[index % colors.length];
+              %>
+
+              <a href="<%- url_for(tag.path) %>"
+                class="my-tag-link"
+                style="font-size: <%= fontSize.toFixed(1) %>px; color: <%= color %>;"
+                title="<%= tag.name %> (<%= tag.length %> 篇文章)">
+                <%= tag.name %>
+              </a>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p style="text-align: center; color: #999; padding: 20px;">暂无标签</p>
+        <% } %>
+      </div>
+    </li>
+  </ul>
+</div>

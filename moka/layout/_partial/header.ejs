@@ -1,0 +1,23 @@
+<div class="sidebar-wrapper">
+    <div class="header" role="banner">
+        <a class="site-logo" href="<%- url_for() %>">
+            <img src="/images/logo.png" alt="<%= config.title %>" />
+        </a>
+    </div>
+
+    <ul class="sidebar insight">
+        <li class="widget site-description">
+            <%= config.description %>
+        </li>
+
+        <%- partial('_widget/navigation', null, {cache: !config.relative_link}) %>
+        <%- partial('_widget/search', null, {cache: !config.relative_link}) %>
+    </ul>
+
+    <%- partial('_partial/sidebar', null, {cache: !config.relative_link}) %>
+
+    <footer class="credit">
+        &copy; 2016-2024. by <a href="http://t.lxooo.com">M.Chan</a>.
+        <a class="icp" href="//beian.miit.gov.cn" target="_blank" rel="nofollow">粤ICP备16040357号-1</a>
+    </footer>
+</div>

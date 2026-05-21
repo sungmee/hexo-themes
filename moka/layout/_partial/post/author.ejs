@@ -1,0 +1,11 @@
+<ul class="post-author">
+	<li class="post-avatar">
+		<a class="author-name" href=""><%= config.author %></a>
+		<img class="avatar"
+			src="<%- gravatar('mo@lxooo.com', 320) %>&#038;d=mm&#038;r=g"
+			srcset="<%- gravatar('mo@lxooo.com', 640) %>&amp;d=mm&amp;r=g 2x"
+			alt="<%= config.author %>"
+		/>
+	</li>
+	<%- partial('date') %>
+</ul>

@@ -1,0 +1,19 @@
+<footer id="colophon" class="site-footer" role="contentinfo">
+  <div class="footer-area">
+    <div class="site-info l">
+      &copy; 2006-2018 <a href="//www.lxooo.com" title="专业的游记博客" rel="home">Lxooo.com</a> All Rights Reserved.
+    </div>
+
+    <div class="navbar-footer r">
+      <nav class="menu-footer-container">
+        <ul id="menu-footer" class="menu-footer">
+          <% for (var name in theme.footer_menu) { %>
+            <li class="menu-item">
+              <a href="<%= theme.footer_menu[name] %>" title="<%= name %>"><%= name %></a>
+            </li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+  </div><!-- #colophon -->
+</footer><!-- #footer -->

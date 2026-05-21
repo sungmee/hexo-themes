@@ -1,0 +1,10 @@
+# p2 主题配置 - 霞光下的思念
+
+# 侧栏小工具显示控制
+sidebar:
+  search: true
+  recent_posts: true
+  recent_comments: true
+  archives: true
+  categories: true
+  meta: true

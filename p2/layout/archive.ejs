@@ -1,0 +1,39 @@
+<h2 class="archive-title">
+  <% if (is_year()) { %>
+    <%= page.year %> 年
+  <% } else if (is_month()) { %>
+    <%= page.year %> 年 <%= page.month %> 月
+  <% } else if (is_category()) { %>
+    分类：<%= page.category %>
+  <% } else if (is_tag()) { %>
+    标签：<%= page.tag %>
+  <% } else { %>
+    归档
+  <% } %>
+  <span class="controls">
+    <a href="<%- url_for('/archives/') %>">浏览归档</a>
+  </span>
+</h2>
+
+<ul id="postlist">
+<% page.posts.each(function(post){ %>
+<li class="archive">
+  <h4>
+    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+    <abbr class="right"><%= date(post.date, 'YYYY/MM/DD HH:mm') %></abbr>
+  </h4>
+  <!-- <p class="meta"><abbr><%= date(post.date, 'YYYY/MM/DD HH:mm') %></abbr></p> -->
+</li>
+<% }) %>
+</ul>
+
+<% if (page.total > 1) { %>
+<div class="page-nav">
+  <% if (page.prev) { %>
+    <p class="nav-newer"><a href="<%= url_for(page.prev_link) %>">← 较新的</a></p>
+  <% } %>
+  <% if (page.next) { %>
+    <p class="nav-older"><a href="<%= url_for(page.next_link) %>">较旧的 →</a></p>
+  <% } %>
+</div>
+<% } %>

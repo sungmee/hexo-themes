@@ -1,0 +1,36 @@
+<div id="postpage">
+<ul id="postlist">
+<li>
+  <h2 class="title"><%= page.title %></h2>
+  <p class="meta">
+    <abbr><%= date(page.date, 'YYYY/MM/DD HH:mm') %></abbr>
+    <span>
+      <% if (page.categories && page.categories.length) { %>
+        <% page.categories.each(function(category){ %>
+          <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+        <% }) %>
+      <% } %>
+    </span>
+    <span>
+      <% if (page.tags && page.tags.length) { %>
+        <% page.tags.each(function(tag){ %>
+          <a href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      <% } %>
+    </span>
+  </p>
+  <div class="postcontent">
+    <%- page.content %>
+  </div>
+</li>
+</ul>
+
+<nav class="navigation">
+  <% if (page.prev) { %>
+    <p class="nav-older"><a href="<%= url_for(page.prev.path) %>">← <%= page.prev.title %></a></p>
+  <% } %>
+  <% if (page.next) { %>
+    <p class="nav-newer"><a href="<%= url_for(page.next.path) %>"><%= page.next.title %> →</a></p>
+  <% } %>
+</nav>
+</div>

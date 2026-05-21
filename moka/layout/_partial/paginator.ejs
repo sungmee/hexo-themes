@@ -1,0 +1,12 @@
+<% if (page.total > 1){ %>
+    <% var prev_text = "&laquo; " + __('prev');var next_text = __('next') + " &raquo;"%>
+    <nav class="navigation" role="navigation">
+        <h2 class="screen-reader-text"><%= __('paginator') %></h2>
+        <div class="nav-links">
+            <%- paginator({
+                prev_text: prev_text,
+                next_text: next_text
+            }) %>
+        </div>
+    </nav>
+<% } %>

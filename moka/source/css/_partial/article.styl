@@ -1,0 +1,76 @@
+/*------------------------------------------------------
+/* Article
+/* ---------------------------------------------------*/
+.post-outer {
+	padding-left: 120px;
+	margin-bottom: 60px;
+	position: relative;
+}
+.post .post-title {
+	font: bold normal 2.6em/1.3em Domine, Georgia, Serif;
+	color: #2f424a;
+}
+.post .post-body {
+	margin-top: 40px;
+    font-size: 16px;
+}
+
+.postination {
+    padding-bottom: 15px;
+    border-bottom: 1px dotted #999;
+}
+.post-navigation {
+    clear: both;
+    margin: 30px 0 0 0;
+    overflow: hidden;
+}
+.post-previous, .post-next {
+    display: block;
+    position: relative;
+    max-width: 43%;
+    font-size: 14px;
+    color: #999;
+
+    a:after {
+        position: absolute;
+        font-size: 45px;
+        line-height: 40px;
+        font-weight: bold;
+        top: 0;
+    }
+}
+.post-previous {
+    float: left;
+    padding-left: 30px;
+    text-align: left;
+
+    a:after {
+        content: '«';
+        left: 0;
+    }
+}
+.post-next {
+    float: right;
+    text-align: right;
+    padding-right: 30px;
+
+    a:after {
+        content: '»';
+        right: 0;
+    }
+}
+
+/* Related posts */
+.related-posts {
+	margin-top: 15px;
+}
+.related-posts-title {
+	display: none;
+}
+.related-posts li {
+	float: left;
+	width: 50%;
+}
+.related-posts .featured-thumbnail{
+	margin:0 0 -10px;
+}

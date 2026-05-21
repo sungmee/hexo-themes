@@ -1,0 +1,35 @@
+<div id="container" class="content-area l">
+  <div id="content" class="site-content" role="main">
+
+    <article id="post-<%= page._id %>" class="post-content">
+      <h1 class="entry-title auto fyh tc">
+        <span class="title twill"><%= page.title %></span>
+      </h1>
+
+      <%- partial('partials/meta-single') %>
+
+      <div class="entry-content">
+        <%- page.content %>
+      </div>
+
+      <nav class="navigation fix">
+        <% if (page.prev) { %>
+          <div class="previous l">
+            <span class="bot_l"></span><span class="top_l"></span>
+            上一篇：<a href="<%= url_for(page.prev.path) %>" rel="prev"><%= page.prev.title %></a>
+          </div>
+        <% } %>
+        <% if (page.next) { %>
+          <div class="next r">
+            <span class="bot_r"></span><span class="top_r"></span>
+            下一篇：<a href="<%= url_for(page.next.path) %>" rel="next"><%= page.next.title %></a>
+          </div>
+        <% } %>
+      </nav>
+
+    </article>
+
+  </div>
+</div>
+
+<%- partial('partials/sidebar') %>

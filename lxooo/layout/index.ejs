@@ -1,0 +1,30 @@
+<div id="container" class="content-area l">
+  <div id="content" class="site-content" role="main">
+
+    <% page.posts.each(function(post){ %>
+    <article class="post-article">
+      <h2 class="entry-title fyh w100">
+        <a href="<%= url_for(post.path) %>" title="<%= post.title %>" class="title twill" rel="bookmark"><%= post.title %></a>
+      </h2>
+      <div class="entry-content">
+        <%- post.excerpt ? post.excerpt : post.content.substring(0, 500) %>
+      </div>
+      <%- partial('partials/meta-index', { page: post }) %>
+    </article>
+    <% }) %>
+
+    <% if (page.total > 1) { %>
+    <section id="page-navi" class="page-navi">
+      <% if (page.prev) { %>
+        <a href="<%= url_for(page.prev_link) %>">上一页</a>
+      <% } %>
+      <% if (page.next) { %>
+        <a href="<%= url_for(page.next_link) %>">下一页</a>
+      <% } %>
+    </section>
+    <% } %>
+
+  </div>
+</div>
+
+<%- partial('partials/sidebar') %>

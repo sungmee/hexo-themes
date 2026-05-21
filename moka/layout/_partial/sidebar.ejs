@@ -1,0 +1,7 @@
+<aside class="sidebar-outer">
+    <ul class="sidebar">
+        <% theme.widgets.forEach(function(widget){ %>
+            <%- partial('_widget/' + widget, null, {cache: !config.relative_link}) %>
+        <% }) %>
+    </ul>
+</aside>

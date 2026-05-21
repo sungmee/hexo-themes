@@ -1,0 +1,78 @@
+/*------------------------------------------------------
+/* Custom page: Author, Tag
+/* ---------------------------------------------------*/
+.custom-page {
+    margin: 0 0 60px 60px;
+    padding: 30px 30px 30px 115px;
+    background: #f5f5f5;
+    border-radius: 2px;
+
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: auto 100%;
+}
+.custom-page .description strong {
+    color: #222;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+}
+.custom-page.tag-page {
+    background-image: url(../images/tag.png);
+}
+
+/* Featured home */
+.hover-style .home-header .page-header a {
+  letter-spacing: 2px;
+  font-size: 60%;
+  line-height: 60%;
+  color: #fff;
+}
+.hover-style {
+  display: inline-block;
+  padding: 0;
+
+}
+.related-posts .entry-summary{
+  color: #fff;
+  padding: 10px;
+}
+.hover-style {
+  position: relative;
+  overflow: hidden;
+  -webkit-transform: translateZ(0);
+          transform: translateZ(0);
+}
+.hover-style .home-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 0;
+  color: #fff;
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+  transition: -webkit-transform .35s ease-out;
+  transition:         transform .35s ease-out;
+  background-color: rgba(0, 0, 0, 0.40);
+  border-left: 10px solid #00d6f7;
+}
+.hover-style:hover .home-header {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+.hover-style .page-header {
+  margin: 10px 0 10px -10px;
+  padding: 10px 15px;
+  margin-right: 0;
+  background-color: rgba(0, 0, 0, 0.40);
+  border-left: 10px solid #00d6f7;
+  -webkit-transform: translateY( -webkit-calc(-100% - 20px) );
+  transform: translateY( calc(-100% - 20px) );
+  transition: -webkit-transform .35s ease-out;
+  transition: transform .35s ease-out;
+}
+.hover-style:hover .page-header {
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}

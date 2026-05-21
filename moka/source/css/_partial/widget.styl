@@ -1,0 +1,50 @@
+.widget-search {
+    form {
+        background: #eeeeee url(../images/icon_search.png) no-repeat right 15px center;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 10px;
+        padding: 0 50px 0 0;
+        position: relative;
+    }
+
+    .search-input {
+        background: transparent;
+        padding: 15px;
+        margin: 0;
+        border: 0;
+        font: normal normal 14px Domine, Georgia, Serif;
+        color: #aaa;
+        width: calc(100% - 30px);
+
+        &:focus {
+            outline: 0;
+            border: 0;
+        }
+    }
+}
+
+/**
+ * Flickr & Instagram
+ */
+#flickr_wrap,
+#instafeed {
+    margin-left: -3px;
+    margin-right: -3px;
+}
+#flickr_wrap .flickr_badge_image,
+#instafeed a {
+    overflow: hidden;
+    float: left;
+    margin: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+    width: calc(100% / 2 - 6px);
+}
+#flickr_wrap .flickr_badge_image img,
+#instafeed a img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 !important;
+}

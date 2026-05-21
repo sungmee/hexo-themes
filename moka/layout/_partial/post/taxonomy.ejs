@@ -1,0 +1,20 @@
+<% if (post.categories && post.categories.length){ %>
+    <li class="post-category">
+        <%- list_categories(post.categories, {
+            show_count: false,
+            class: '',
+            style: 'none',
+            separator: ', '
+        }) %>
+    </li>
+<% } %>
+<% if (post.tags && post.tags.length){ %>
+    <li class="post-tags">
+        <%- list_tags(post.tags, {
+            show_count: false,
+            class: '',
+            style: 'none',
+            separator: ', '
+        }) %>
+    </li>
+<% } %>

@@ -1,0 +1,44 @@
+<ul id="postlist">
+<% page.posts.each(function(post){ %>
+<li>
+  <h2 class="title">
+    <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+  </h2>
+  <p class="meta">
+    <abbr><%= date(post.date, 'YYYY/MM/DD HH:mm') %></abbr>
+    <span>
+      <% if (post.categories && post.categories.length) { %>
+        <% post.categories.each(function(category){ %>
+          <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+        <% }) %>
+      <% } %>
+    </span>
+    <span>
+      <% if (post.tags && post.tags.length) { %>
+        <% post.tags.each(function(tag){ %>
+          <a href="<%= url_for(tag.path) %>">#<%= tag.name %></a>
+        <% }) %>
+      <% } %>
+    </span>
+  </p>
+  <div class="postcontent">
+    <%- post.excerpt ? post.excerpt : post.content.substring(0, 500) %>
+  </div>
+  <% if (post.content.length > 500) { %>
+    <div class="bottom-of-entry"></div>
+    <a href="<%= url_for(post.path) %>" class="more-link">继续阅读 →</a>
+  <% } %>
+</li>
+<% }) %>
+</ul>
+
+<% if (page.total > 1) { %>
+<div class="page-nav">
+  <% if (page.prev) { %>
+    <p class="nav-newer"><a href="<%= url_for(page.prev_link) %>">← 较新的</a></p>
+  <% } %>
+  <% if (page.next) { %>
+    <p class="nav-older"><a href="<%= url_for(page.next_link) %>">较旧的 →</a></p>
+  <% } %>
+</div>
+<% } %>

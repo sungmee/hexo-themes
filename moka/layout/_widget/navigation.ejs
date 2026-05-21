@@ -1,0 +1,8 @@
+<li class="widget widget-menus">
+    <h3 class="title"><%= __('menu') %></h3>
+    <ul class="nav">
+        <% for (name in theme.menu) { %>
+            <li role="presentation"><a href="<%- url_for(theme.menu[name]) %>"><%= name %></a></li>
+        <% } %>
+    </ul>
+</li>

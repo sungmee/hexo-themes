@@ -1,0 +1,38 @@
+<header id="masthead" class="site-header" role="banner">
+  <div id="branding" class="branding">
+    <hgroup class="fix">
+      <% if (is_home()) { %>
+        <h1 class="site-title fyh"><%= config.title %></h1>
+      <% } else { %>
+        <div class="site-title fyh"><%= config.title %></div>
+      <% } %>
+      <div class="site-description"><%= theme.site_subtitle %></div>
+    </hgroup>
+
+    <% if (page.geo_latitude && is_post()) { %>
+      <div id="banner" class="banner">
+        <a href="//maps.google.com/?q=<%= page.geo_latitude %>,<%= page.geo_longitude %>" title="旅游地图：<%= page.title %>" class="gmap fancybox.iframe" target="_blank">
+          <img src="//maps.googleapis.com/maps/api/staticmap?center=<%= page.geo_latitude %>,<%= page.geo_longitude %>&zoom=13&size=640x141&format=png32&maptype=hybrid&markers=color:blue|<%= page.geo_latitude %>,<%= page.geo_longitude %>&sensor=false" alt="旅游地图：<%= page.title %>" width="898" height="198" />
+        </a>
+      </div>
+    <% } %>
+  </div><!-- #branding -->
+
+  <div id="navbar" class="navbar fix" role="navigation">
+    <nav class="menu-primary-container">
+      <ul id="menu-primary" class="menu-primary">
+        <% for (var name in theme.menu) { %>
+          <li class="menu-item">
+            <a href="<%= theme.menu[name] %>" title="<%= name %>"><%= name %></a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+    <div id="search-form" class="search-form r" role="search">
+      <form method="get" action="//www.lxooo.com">
+        <input type="text" name="s" class="search-input" placeholder="搜索…" />
+        <input type="submit" class="search-submit" value="" />
+      </form>
+    </div>
+  </div><!-- #navbar -->
+</header><!-- #masthead -->

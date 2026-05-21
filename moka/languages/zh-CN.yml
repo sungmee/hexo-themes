@@ -1,0 +1,27 @@
+categories: 分类
+search: 搜索
+tags: 标签
+tagcloud: 标签云
+tweets: 推文
+paginator: 页面导航
+prev: 上一页
+next: 下一页
+comment: 留言
+archive_a: 归档
+archive_b: 归档：%s
+archive_c: 文章归档，共有 %s 篇文章
+page: 第 %d 页
+recent_posts: 最新文章
+article_navigation: 文章导航
+newer: 下一篇
+older: 上一篇
+share: 分享本文
+share_post: 推荐一篇不错的文章
+powered_by: Powered by
+rss_feed: RSS Feed
+category: 分类
+tag: 标签
+menu: 菜单
+close: 关闭
+posted_at: 发表于
+related_posts: 相关文章
